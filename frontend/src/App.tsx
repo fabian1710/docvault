@@ -5,6 +5,7 @@ import Upload from "./pages/Upload";
 import Search from "./pages/Search";
 import Chat from "./pages/Chat";
 import DocumentDetail from "./pages/DocumentDetail";
+import DesignSystem from "./pages/DesignSystem";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/search" element={<Search />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/documents/:id" element={<DocumentDetail />} />
+        <Route path="/design-system" element={<DesignSystem />} />
       </Routes>
     </Layout>
   );
