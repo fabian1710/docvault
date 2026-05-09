@@ -1,0 +1,36 @@
+# Web framework
+fastapi[standard]
+uvicorn[standard]
+
+# Database
+motor
+pymongo
+
+# Vector store
+chromadb
+
+# Inference
+litellm
+ollama
+
+# Data validation / settings
+pydantic
+pydantic-settings
+python-dotenv
+
+# File handling
+pypdf
+Pillow
+python-multipart
+aiofiles
+
+# HTTP client
+httpx
+
+# Testing
+pytest
+pytest-asyncio
+pytest-httpx
+
+# Linting
+ruff
