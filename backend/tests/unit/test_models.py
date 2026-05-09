@@ -47,6 +47,9 @@ class TestIngestResponse:
             summary="An invoice.",
             document_date="2026-01-15",
             document_specific_metadata={},
+            ocr_model="llava",
+            llm_model="mistral",
+            embedding_model="nomic-embed-text",
             processing_status="done",
             error_message=None,
         )
@@ -60,6 +63,9 @@ class TestIngestResponse:
             summary="",
             document_date=None,
             document_specific_metadata={},
+            ocr_model="llava",
+            llm_model="mistral",
+            embedding_model="nomic-embed-text",
             processing_status="error",
             error_message="OCR failed",
         )

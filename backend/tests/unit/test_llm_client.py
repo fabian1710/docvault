@@ -26,7 +26,7 @@ class TestLLMClientCloud:
 
 class TestLLMClientRouting:
     def test_unknown_backend_raises(self):
-        with patch("app.config.settings") as mock_settings:
+        with patch("app.inference.llm_client.settings") as mock_settings:
             mock_settings.ocr_backend = "ftp"
             mock_settings.ocr_model_local = ""
             mock_settings.ocr_model_cloud = ""

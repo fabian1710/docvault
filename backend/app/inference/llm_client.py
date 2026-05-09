@@ -33,6 +33,18 @@ _MODEL_ENV = {
 }
 
 
+def configured_model_for_stage(stage: str) -> str:
+    """Return the configured model name for a pipeline stage."""
+    if stage not in _BACKEND_ENV:
+        raise ValueError(f"Unknown stage '{stage}'. Valid stages: {list(_BACKEND_ENV)}")
+
+    backend_name: str = getattr(settings, _BACKEND_ENV[stage])
+    model_attr = _MODEL_ENV.get((stage, backend_name))
+    if model_attr is None:
+        raise ValueError(f"Unknown backend '{backend_name}'. Use 'local' or 'cloud'.")
+    return getattr(settings, model_attr, "")
+
+
 class LLMClient:
     """
     Unified inference interface. Pipeline code interacts only with this class —
@@ -45,9 +57,16 @@ class LLMClient:
 
         self.stage = stage
         self._backend_name: str = getattr(settings, _BACKEND_ENV[stage])
-        model_attr = _MODEL_ENV[(stage, self._backend_name)]
-        self._model: str = getattr(settings, model_attr, "")
+        self._model: str = configured_model_for_stage(stage)
         self._backend: BaseInferenceBackend = self._build_backend()
+
+    @property
+    def model(self) -> str:
+        return self._model
+
+    @property
+    def backend_name(self) -> str:
+        return self._backend_name
 
     def _build_backend(self) -> BaseInferenceBackend:
         if self._backend_name == "local":

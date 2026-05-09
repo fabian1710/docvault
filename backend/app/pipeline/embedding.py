@@ -39,6 +39,7 @@ async def run(structured: DocumentStructured, mongo_id: str) -> str:
             "mongo_id": mongo_id,
             "category": structured.category,
             "document_date": structured.document_date or "",
+            "embedding_model": client.model,
         }],
     )
     return chroma_id

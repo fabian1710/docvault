@@ -33,6 +33,9 @@ class IngestResponse(BaseModel):
     summary: str
     document_date: Optional[str]
     document_specific_metadata: dict[str, Any]
+    ocr_model: str
+    llm_model: str
+    embedding_model: str
     processing_status: str
     error_message: Optional[str]
 
@@ -75,6 +78,9 @@ class DocumentDetail(BaseModel):
     summary: str
     language: str
     document_specific_metadata: dict[str, Any]
+    ocr_model: str
+    llm_model: str
+    embedding_model: str
     chroma_id: str
     processing_status: str
     error_message: Optional[str]
