@@ -1,0 +1,2 @@
+#Dashboard section
+The dashboard section should show relevant stats and the most recently added documents from the database. it should show all available categories, allow adding and deletion of categories and also all different tags. it should render charts with relevant data (e.g distribution of categories, tags, total documents) using a react chart library of choice. the charts should be styled according to the style guide as well. the dashboard should be the starting point of the application. 

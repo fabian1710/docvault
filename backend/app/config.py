@@ -49,6 +49,10 @@ class Settings(BaseSettings):
     # Storage
     storage_path: str = "./storage"
 
+    # CORS — space-separated list of allowed origins
+    # Default covers the two ports Vite uses in dev (5173 primary, 5174 fallback)
+    cors_origins: str = "http://localhost:5173 http://localhost:5174 http://localhost:3000"
+
     # App version
     version: str = "0.1.0"
 
